@@ -1,0 +1,1028 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chapter 38 · Digestive & Gastrointestinal Function</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', 'Segoe UI', Roboto, system-ui, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(145deg, #3b6b5e, #265147);
+            height: 100vh;
+            width: 100vw;
+            overflow: hidden;
+        }
+
+        .container {
+            width: 100vw;
+            height: 100vh;
+            background: #ecf6f2;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 15px 40px rgba(30, 70, 60, 0.5);
+        }
+
+        .header {
+            background: linear-gradient(135deg, #3f8775, #266554);
+            color: white;
+            padding: 20px 30px;
+            flex-shrink: 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 90px;
+            border-bottom: 5px solid #a5dfd0;
+            box-shadow: 0 8px 15px #1b4f42;
+        }
+
+        .header-content {
+            flex: 1;
+        }
+
+        .header h1 {
+            font-size: 1.9rem;
+            margin: 0;
+            font-weight: 600;
+            letter-spacing: 0.2px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .header h1::before {
+            content: "🫀";
+            font-size: 2.3rem;
+            filter: drop-shadow(0 0 4px #b9f0e0);
+        }
+
+        .subtitle {
+            font-size: 1rem;
+            opacity: 0.9;
+            margin-top: 5px;
+            font-weight: 400;
+        }
+
+        .counter {
+            background: #2b6d5c;
+            padding: 10px 28px;
+            border-radius: 40px;
+            font-weight: 700;
+            font-size: 1.3rem;
+            min-width: 110px;
+            text-align: center;
+            backdrop-filter: blur(3px);
+            border: 2px solid #b8ede1;
+            color: #ecfff9;
+        }
+
+        .progress-container {
+            width: 100%;
+            height: 10px;
+            background: #ceeae2;
+            flex-shrink: 0;
+        }
+
+        .progress-bar {
+            background: linear-gradient(90deg, #46b79c, #2f8d77);
+            height: 100%;
+            width: 0%;
+            transition: width 0.4s ease;
+            box-shadow: 0 0 12px #53cfb2;
+        }
+
+        .main-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            padding: 30px;
+            background: #deefe9;
+        }
+
+        .question-area {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            min-height: 0;
+            background: white;
+            border-radius: 32px;
+            padding: 35px;
+            box-shadow: 0 20px 40px rgba(40, 100, 80, 0.2);
+            border: 2px solid #bee5da;
+            overflow-y: auto;
+            margin-bottom: 20px;
+        }
+
+        .question-header {
+            display: flex;
+            gap: 25px;
+            align-items: flex-start;
+            margin-bottom: 30px;
+        }
+
+        .question-number {
+            background: linear-gradient(145deg, #3f957f, #2d705f);
+            color: white;
+            width: 65px;
+            height: 65px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.9rem;
+            font-weight: 800;
+            flex-shrink: 0;
+            border: 3px solid #b7f0e0;
+            box-shadow: 0 7px 0 #1f5647;
+        }
+
+        .question-text {
+            font-size: 1.4rem;
+            line-height: 1.6;
+            color: #1b5949;
+            flex-grow: 1;
+            font-weight: 600;
+            padding-right: 15px;
+        }
+
+        .options-container {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+
+        .option {
+            padding: 20px 22px;
+            border: 3px solid #d1f0e6;
+            border-radius: 22px;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            background: #ffffff;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            font-size: 1.15rem;
+            box-shadow: 0 5px 12px rgba(30, 100, 80, 0.08);
+        }
+
+        .option:hover {
+            background: #eefbf7;
+            border-color: #45b39c;
+            transform: translateY(-3px);
+            box-shadow: 0 18px 25px rgba(60, 150, 120, 0.15);
+        }
+
+        .option-letter {
+            background: linear-gradient(145deg, #3d917b, #296b59);
+            color: white;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            flex-shrink: 0;
+            font-size: 1.3rem;
+            border: 2px solid #baf3e3;
+        }
+
+        .option.correct {
+            background: linear-gradient(145deg, #c6e6d4, #b2dec6);
+            border-color: #2b7a56;
+            color: #1b4f32;
+        }
+        .option.correct .option-letter {
+            background: #1f7a51;
+            border-color: #b7f0d4;
+        }
+
+        .option.incorrect {
+            background: linear-gradient(145deg, #fad7d2, #fecbc3);
+            border-color: #b14242;
+            color: #631e1e;
+        }
+        .option.incorrect .option-letter {
+            background: #b84545;
+            border-color: #f5b7b7;
+        }
+
+        .feedback-area {
+            flex-shrink: 0;
+        }
+
+        .feedback {
+            padding: 25px;
+            border-radius: 20px;
+            display: none;
+            align-items: center;
+            gap: 20px;
+            font-weight: 700;
+            font-size: 1.25rem;
+            animation: slideIn 0.3s ease;
+            margin-bottom: 20px;
+        }
+
+        .feedback.correct {
+            background: linear-gradient(145deg, #daf0da, #c8e6c8);
+            border: 3px solid #2e7d5a;
+            color: #1b4d2b;
+            display: flex;
+        }
+
+        .feedback.incorrect {
+            background: linear-gradient(145deg, #ffdedb, #fecbc7);
+            border: 3px solid #bb3b3b;
+            color: #632020;
+            display: flex;
+        }
+
+        .feedback-icon {
+            font-size: 2rem;
+        }
+
+        .rationale {
+            background: linear-gradient(145deg, #e3f5ef, #d1f0e6);
+            border: 3px solid #389f86;
+            border-radius: 20px;
+            padding: 25px;
+            display: none;
+            animation: slideIn 0.3s ease;
+        }
+        .rationale.show {
+            display: block;
+        }
+        .rationale h4 {
+            color: #1b7f66;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.3rem;
+        }
+        .rationale p {
+            color: #0e5c48;
+            line-height: 1.7;
+            font-size: 1.1rem;
+        }
+
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 35px;
+            background: #d2ece2;
+            border-top: 3px solid #aad7cb;
+            flex-shrink: 0;
+            height: 85px;
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .btn {
+            padding: 16px 42px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 700;
+            transition: all 0.25s ease;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.1rem;
+            white-space: nowrap;
+            box-shadow: 0 6px 0 #205f4e;
+        }
+
+        .btn-primary {
+            background: linear-gradient(145deg, #3d8d78, #286e5c);
+            color: white;
+            border: 2px solid #b3efe0;
+        }
+        .btn-primary:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 0 #1a4f41, 0 8px 20px #429f86;
+        }
+        .btn-secondary {
+            background: linear-gradient(145deg, #3c7869, #235b4d);
+            color: white;
+            border: 2px solid #baecdf;
+        }
+        .btn-secondary:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 0 #17473b, 0 8px 20px #3b8d77;
+        }
+        .btn-cancel {
+            background: linear-gradient(145deg, #c27f7f, #aa4a4a);
+            color: white;
+            display: none;
+            border: 2px solid #f3baba;
+        }
+        .btn-cancel:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 0 #632d2d;
+        }
+        .btn-cancel.show {
+            display: flex;
+        }
+
+        .btn:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+            transform: none !important;
+            box-shadow: 0 4px 0 #1a5f4e;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 700px) {
+            .question-text { font-size: 1.2rem; }
+            .option { font-size: 1rem; padding: 15px; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <div class="header-content">
+            <h1>Chapter 38: Digestive & Gastrointestinal Function</h1>
+            <div class="subtitle">39 questions · endoscopy · barium · enzymes · diagnostics</div>
+        </div>
+        <div class="counter" id="counter">1/39</div>
+    </div>
+    
+    <div class="progress-container">
+        <div class="progress-bar" id="progressBar"></div>
+    </div>
+    
+    <div class="main-content">
+        <div class="question-area">
+            <div class="question-header">
+                <div class="question-number" id="questionNumber">1</div>
+                <div class="question-text" id="question"></div>
+            </div>
+            
+            <div class="options-container" id="options"></div>
+        </div>
+        
+        <div class="feedback-area">
+            <div class="feedback" id="feedback">
+                <div class="feedback-icon" id="feedbackIcon"></div>
+                <div id="feedbackText"></div>
+            </div>
+            <div class="rationale" id="rationale">
+                <h4>🫀 GI RATIONALE:</h4>
+                <p id="rationaleText"></p>
+            </div>
+        </div>
+    </div>
+    
+    <div class="navigation">
+        <button class="btn btn-secondary" id="prevBtn" onclick="previousCard()">⬅️ PREV</button>
+        <div class="nav-buttons">
+            <button class="btn btn-cancel" id="cancelBtn" onclick="cancelSelection()">✖️ CANCEL</button>
+            <button class="btn btn-primary" id="nextBtn" onclick="nextCard()">NEXT ➡️</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    // ----- Chapter 38 exact questions (39 items) -----
+    const questions = [
+        { //1
+            id: 1,
+            question: "A nurse is caring for a client who is scheduled for a colonoscopy and whose preparation will include polyethylene glycol electrolyte lavage prior to the procedure. The presence of what health problem would contraindicate the use of this form of bowel preparation?",
+            options: [
+                "A. Inflammatory bowel disease",
+                "B. Intestinal polyps",
+                "C. Diverticulitis",
+                "D. Colon cancer"
+            ],
+            correct: 0, // A
+            rationale: "Lavage solution contraindicated in intestinal obstruction or inflammatory bowel disease. (PTS:1 REF:p.1219)"
+        },
+        { //2
+            id: 2,
+            question: "A nurse is promoting increased protein intake to enhance a client's wound healing. What is the enzyme that will initiate the digestion of the protein that the client consumes?",
+            options: [
+                "A. Pepsin",
+                "B. Intrinsic factor",
+                "C. Lipase",
+                "D. Amylase"
+            ],
+            correct: 0, // A
+            rationale: "Pepsin initiates protein digestion. (PTS:1 REF:p.1210)"
+        },
+        { //3
+            id: 3,
+            question: "A client has been brought to the emergency department with abdominal pain and is subsequently diagnosed with appendicitis. The client is scheduled for an appendectomy but questions the nurse about how a person's health is affected by the absence of the appendix. How should the nurse best respond?",
+            options: [
+                "A. 'Your appendix doesn't play a major role in health, so you won't notice any difference after your recovery from surgery.'",
+                "B. 'The surgeon will encourage you to limit your fat intake for a few weeks after the surgery, but your body will then begin to compensate.'",
+                "C. 'Your body will absorb slightly fewer nutrients from the food you eat, but you won't be aware of this.'",
+                "D. 'Your small intestine will adapt over time to the absence of your appendix.'"
+            ],
+            correct: 0, // A
+            rationale: "Appendix has little/no physiologic function; absence does not affect digestion/absorption. (PTS:1 REF:p.1209)"
+        },
+        { //4
+            id: 4,
+            question: "An adult client is scheduled for an upper GI series that will use a barium swallow. What teaching should the nurse include when the client has completed the test?",
+            options: [
+                "A. Stool will be yellow for the first 24 hours' postprocedure.",
+                "B. The barium may cause diarrhea for the next 24 hours.",
+                "C. Fluids must be increased to facilitate the evacuation of the stool.",
+                "D. Slight anal bleeding may be noted as the barium is passed."
+            ],
+            correct: 2, // C
+            rationale: "Increase fluids to evacuate barium; barium may increase bowel movements. (PTS:1 REF:p.1219)"
+        },
+        { //5
+            id: 5,
+            question: "A nurse is caring for a client with recurrent hematemesis who is scheduled for upper gastrointestinal fibroscopy. How should the nurse in the radiology department prepare this client?",
+            options: [
+                "A. Insert a nasogastric tube.",
+                "B. Administer a micro Fleet enema at least 3 hours before the procedure.",
+                "C. Have the client lie in a supine position for the procedure.",
+                "D. Apply local anesthetic to the back of the client's throat."
+            ],
+            correct: 3, // D
+            rationale: "Prepare with local anesthetic spray/gargle; position side-lying. (PTS:1 REF:p.1222)"
+        },
+        { //6
+            id: 6,
+            question: "The nurse is caring for a client scheduled for a colonoscopy. The nurse should assist the client into what position during this diagnostic test?",
+            options: [
+                "A. In a knee-chest position (lithotomy position)",
+                "B. Lying prone with legs drawn toward the chest",
+                "C. Lying on the left side with legs drawn toward the chest",
+                "D. In a prone position with two pillows elevating the buttocks"
+            ],
+            correct: 2, // C
+            rationale: "Colonoscopy: left side with legs drawn toward chest. (PTS:1 REF:p.1223)"
+        },
+        { //7
+            id: 7,
+            question: "A client has sought care because of recent dark-colored stools. As a result, a fecal occult blood test has been ordered. The nurse should give what instructions to the client?",
+            options: [
+                "A. 'Take no NSAIDs within 72 hours of the test.'",
+                "B. 'Take prescribed medications as usual.'",
+                "C. 'Avoid over-the-counter (OTC) vitamin C supplements.'",
+                "D. 'Do not use fiber supplements before the test.'"
+            ],
+            correct: 0, // A
+            rationale: "Previously advised to avoid NSAIDs, but actual effects not established; still often advised. (PTS:1 REF:p.1217)"
+        },
+        { //8
+            id: 8,
+            question: "The nurse is preparing to perform a client's abdominal assessment. What examination sequence should the nurse follow?",
+            options: [
+                "A. Inspection, auscultation, percussion, and palpation",
+                "B. Inspection, palpation, auscultation, and percussion",
+                "C. Inspection, percussion, palpation, and auscultation",
+                "D. Inspection, palpation, percussion, and auscultation"
+            ],
+            correct: 0, // A
+            rationale: "Auscultate before percussion/palpation to avoid altering bowel sounds. (PTS:1 REF:p.1215)"
+        },
+        { //9
+            id: 9,
+            question: "A client who has been experiencing changes in his bowel function is scheduled for a barium enema. What instruction should the nurse provide for postprocedure recovery?",
+            options: [
+                "A. Remain NPO for 6 hours postprocedure.",
+                "B. Administer a Fleet enema to cleanse the bowel of the barium.",
+                "C. Increase fluid intake to evacuate the barium.",
+                "D. Avoid dairy products for 24 hours' postprocedure."
+            ],
+            correct: 2, // C
+            rationale: "Increase fluids to help evacuate barium. (PTS:1 REF:p.1219)"
+        },
+        { //10
+            id: 10,
+            question: "A nurse is caring for a newly admitted client with a suspected GI bleed. The nurse assesses the client's stool after a bowel movement and notes it to be a tarry-black color. This finding is suggestive of bleeding from what location?",
+            options: [
+                "A. Sigmoid colon",
+                "B. Upper GI tract",
+                "C. Large intestine",
+                "D. Anus or rectum"
+            ],
+            correct: 1, // B
+            rationale: "Melena (tarry-black) indicates upper GI bleeding. (PTS:1 REF:p.1214)"
+        },
+        { //11
+            id: 11,
+            question: "A nurse has auscultated a client's abdomen and noted one or two bowel sounds in a 2-minute period of time. How should the nurse document the client's bowel sounds?",
+            options: [
+                "A. Normal",
+                "B. Hypoactive",
+                "C. Hyperactive",
+                "D. Paralytic ileus"
+            ],
+            correct: 1, // B
+            rationale: "Hypoactive = one or two sounds in 2 minutes. (PTS:1 REF:p.1216)"
+        },
+        { //12
+            id: 12,
+            question: "An advanced practice nurse is assessing the size and density of a client's abdominal organs. If the results of palpation are unclear to the nurse, what assessment technique should be implemented?",
+            options: [
+                "A. Percussion",
+                "B. Auscultation",
+                "C. Inspection",
+                "D. Rectal examination"
+            ],
+            correct: 0, // A
+            rationale: "Percussion assesses size/density, can validate palpation. (PTS:1 REF:p.1216)"
+        },
+        { //13
+            id: 13,
+            question: "The nurse is caring for a client with gastrointestinal symptoms who reports being under a significant amount of stress at home and at work. Which gastrointestinal effect of stress should the nurse anticipate is affecting this client?",
+            options: [
+                "A. Increased gastric acid secretion",
+                "B. Slowed peristalsis",
+                "C. Increased enteric blood flow",
+                "D. Relaxed sphincter muscles"
+            ],
+            correct: 1, // B
+            rationale: "Stress (sympathetic) slows motility, reduces secretions, vasoconstriction. (PTS:1 REF:p.1209)"
+        },
+        { //14
+            id: 14,
+            question: "A client has returned to the medical unit after a barium enema. When assessing the client's subsequent bowel patterns and stools, what finding would warrant reporting to the health care provider?",
+            options: [
+                "A. Large, wide stools",
+                "B. Milky white stools",
+                "C. Three stools during an 8-hour period of time",
+                "D. Streaks of blood present in the stool"
+            ],
+            correct: 3, // D
+            rationale: "Blood in stool not expected; notify provider. (PTS:1 REF:p.1214)"
+        },
+        { //15
+            id: 15,
+            question: "A nurse is caring for clients in a stroke rehabilitation facility. Damage to what area of the brain will most affect a client's ability to swallow?",
+            options: [
+                "A. Temporal lobe",
+                "B. Medulla oblongata",
+                "C. Cerebellum",
+                "D. Pons"
+            ],
+            correct: 1, // B
+            rationale: "Swallowing center in medulla oblongata. (PTS:1 REF:p.1210)"
+        },
+        { //16
+            id: 16,
+            question: "A client is being assessed for a suspected deficit in intrinsic factor synthesis. What diagnostic or assessment finding is the most likely rationale for this examination of intrinsic factor production?",
+            options: [
+                "A. Muscle wasting",
+                "B. Chronic jaundice in the absence of liver disease",
+                "C. The presence of fat in the client's stool",
+                "D. Persistently low hemoglobin and hematocrit"
+            ],
+            correct: 3, // D
+            rationale: "Intrinsic factor deficiency → vitamin B12 malabsorption → pernicious anemia (low Hgb/Hct). (PTS:1 REF:p.1210)"
+        },
+        { //17
+            id: 17,
+            question: "A client with a recent history of intermittent bleeding is undergoing capsule endoscopy to determine the source of the bleeding. When explaining this diagnostic test to the client, what advantage should the nurse describe?",
+            options: [
+                "A. The entire peritoneal cavity can be visualized.",
+                "B. The test allows for painless biopsy collection.",
+                "C. The capsule is endoscopically placed in the intestine.",
+                "D. The test is noninvasive."
+            ],
+            correct: 3, // D
+            rationale: "Capsule endoscopy is noninvasive (swallowed). (PTS:1 REF:p.1224)"
+        },
+        { //18
+            id: 18,
+            question: "A nurse is caring for a client admitted with a suspected malabsorption disorder. The nurse knows that one of the accessory organs of the digestive system is the pancreas. What digestive enzymes does the pancreas secrete? Select all that apply.",
+            options: [
+                "A. Pepsin",
+                "B. Lipase",
+                "C. Amylase",
+                "D. Trypsin",
+                "E. Ptyalin"
+            ],
+            correct: [1,2,3], // B, C, D
+            rationale: "Pancreatic enzymes: trypsin (protein), amylase (starch), lipase (fat). Pepsin (stomach), ptyalin (saliva). (PTS:1 REF:p.1210)"
+        },
+        { //19
+            id: 19,
+            question: "A nurse is performing an abdominal assessment of an older adult client. When collecting and analyzing data, the nurse should be cognizant of what age-related change in gastrointestinal structure and function?",
+            options: [
+                "A. Increased gastric motility",
+                "B. Decreased gastric pH",
+                "C. Increased gag reflex",
+                "D. Decreased mucus secretion"
+            ],
+            correct: 3, // D
+            rationale: "Older adults secrete less mucus; motility slows, pH rises, gag reflex blunted. (PTS:1 REF:p.1213)"
+        },
+        { //20
+            id: 20,
+            question: "The nurse educator is reviewing the blood supply of the GI tract with a group of medical nurses. The nurse is explaining the fact that the veins that return blood from the digestive organs and the spleen form the portal venous system. What large veins will the nurse list when describing this system? Select all that apply.",
+            options: [
+                "A. Splenic vein",
+                "B. Inferior mesenteric vein",
+                "C. Gastric vein",
+                "D. Inferior vena cava",
+                "E. Saphenous vein"
+            ],
+            correct: [0,1,2], // A, B, C
+            rationale: "Portal venous system: splenic, inferior mesenteric, gastric, superior mesenteric, cystic veins. (PTS:1 REF:p.1209)"
+        },
+        { //21
+            id: 21,
+            question: "The nurse is providing health education to a client with a gastrointestinal disorder. What should the nurse describe as a major function of the GI tract?",
+            options: [
+                "A. The breakdown of food particles into cell form for digestion",
+                "B. The maintenance of fluid and acid-base balance",
+                "C. The absorption into the bloodstream of nutrient molecules produced by digestion",
+                "D. The control of absorption and elimination of electrolytes"
+            ],
+            correct: 2, // C
+            rationale: "Primary functions: breakdown to molecular form, absorption, elimination. Fluid/acid-base mainly renal. (PTS:1 REF:p.1210)"
+        },
+        { //22
+            id: 22,
+            question: "A nurse is providing preprocedure education for a client who will undergo a lower GI tract study the following week. What should the nurse teach the client about bowel preparation?",
+            options: [
+                "A. 'You'll need to fast for at least 18 hours prior to your test.'",
+                "B. 'Starting today, take over-the-counter (OTC) stool softeners twice daily.'",
+                "C. 'You'll need to have enemas the day before the test.'",
+                "D. 'For 24 hours before the test, insert a glycerin suppository every 4 hours.'"
+            ],
+            correct: 2, // C
+            rationale: "Prep: low-residue diet, clear liquids, laxative, enemas until clear. (PTS:1 REF:p.1220)"
+        },
+        { //23
+            id: 23,
+            question: "A client presents at the ambulatory clinic reporting recurrent sharp stomach pain that is relieved by eating. The nurse suspects that the client may have an ulcer. How should the nurse explain the formation and role of acid in the stomach to the client?",
+            options: [
+                "A. 'Hydrochloric acid is secreted by glands in the stomach in response to the actual or anticipated presence of food.'",
+                "B. 'As digestion occurs in the stomach, the stomach combines free hydrogen ions from the food to form acid.'",
+                "C. 'The body requires an acidic environment in order to synthesize pancreatic digestive enzymes; the stomach provides this environment.'",
+                "D. 'The acidic environment in the stomach exists to buffer the highly alkaline environment in the esophagus.'"
+            ],
+            correct: 0, // A
+            rationale: "Stomach secretes acidic fluid in response to food (actual/anticipated). (PTS:1 REF:p.1210)"
+        },
+        { //24
+            id: 24,
+            question: "Results of a client's preliminary assessment prompted an examination of the client's carcinoembryonic antigen (CEA) levels, which have come back positive. What is the nurse's most appropriate response to this finding?",
+            options: [
+                "A. Perform a focused abdominal assessment.",
+                "B. Prepare to meet the client's psychosocial needs.",
+                "C. Liaise with the nurse practitioner to perform an anorectal examination.",
+                "D. Encourage the client to adhere to recommended screening protocols."
+            ],
+            correct: 1, // B
+            rationale: "Positive CEA indicates possible cancer; prioritize psychosocial needs. (PTS:1 REF:p.1217)"
+        },
+        { //25
+            id: 25,
+            question: "A nurse is assessing the abdomen of a client just admitted to the unit with suspected GI disease. Inspection reveals several diverse lesions on the client's abdomen. How should the nurse best interpret this assessment finding?",
+            options: [
+                "A. Abdominal lesions are usually due to age-related skin changes.",
+                "B. Integumentary diseases often cause GI disorders.",
+                "C. GI diseases often produce skin changes.",
+                "D. The client needs to be assessed for self-harm."
+            ],
+            correct: 2, // C
+            rationale: "GI diseases often produce skin changes (e.g., lesions). (PTS:1 REF:p.1215)"
+        },
+        { //26
+            id: 26,
+            question: "A client's sigmoidoscopy has been successfully completed and the client is preparing to return home. What teaching point should the nurse include in the client's discharge education?",
+            options: [
+                "A. The client should drink at least 2 liters of fluid in the next 12 hours.",
+                "B. The client can resume a normal routine immediately.",
+                "C. The client should expect fecal urgency for several hours.",
+                "D. The client can expect some scant rectal bleeding."
+            ],
+            correct: 1, // B
+            rationale: "After sigmoidoscopy, resume normal activities/diet immediately. (PTS:1 REF:p.1224)"
+        },
+        { //27
+            id: 27,
+            question: "A nurse is caring for an 83-year-old client who is being assessed for recurrent and intractable nausea. What age-related change to the GI system may be a contributor to the client's health issues?",
+            options: [
+                "A. Stomach emptying takes place more slowly.",
+                "B. The villi and epithelium of the small intestine become thinner.",
+                "C. The esophageal sphincter becomes incompetent.",
+                "D. Saliva production decreases."
+            ],
+            correct: 0, // A
+            rationale: "Delayed gastric emptying (older adults) may contribute to nausea. (PTS:1 REF:p.1212)"
+        },
+        { //28
+            id: 28,
+            question: "A client has been scheduled for a urea breath test in one month's time. What nursing diagnosis most likely prompted this diagnostic test?",
+            options: [
+                "A. Impaired dentition related to gingivitis",
+                "B. Risk for impaired skin integrity related to peptic ulcers",
+                "C. Imbalanced nutrition: Less than body requirements related to enzyme deficiency",
+                "D. Diarrhea related to Clostridium difficile infection"
+            ],
+            correct: 1, // B
+            rationale: "Urea breath test detects H. pylori (peptic ulcer disease). (PTS:1 REF:p.1217)"
+        },
+        { //29
+            id: 29,
+            question: "A client asks the nursing assistant for a bedpan. When the client is finished, the nursing assistant notifies the nurse that the client has bright red streaking of blood in the stool. The nurse's assessment should focus on what potential cause?",
+            options: [
+                "A. Diet high in red meat",
+                "B. Upper GI bleed",
+                "C. Hemorrhoids",
+                "D. Use of iron supplements"
+            ],
+            correct: 2, // C
+            rationale: "Bright red streaking suggests lower rectal/anal bleeding (e.g., hemorrhoids). (PTS:1 REF:p.1216)"
+        },
+        { //30
+            id: 30,
+            question: "A client has come to the outpatient radiology department for diagnostic testing that will allow the care team to evaluate and remove polyps. The nurse should prepare the client for what procedure?",
+            options: [
+                "A. Colonoscopy",
+                "B. Barium enema",
+                "C. ERCP",
+                "D. Upper gastrointestinal fibroscopy"
+            ],
+            correct: 0, // A
+            rationale: "Colonoscopy allows polypectomy. (PTS:1 REF:p.1222)"
+        },
+        { //31
+            id: 31,
+            question: "The nurse is caring for a client with a duodenal ulcer and is relating the client's symptoms to the physiologic functions of the small intestine. What do these functions include? Select all that apply.",
+            options: [
+                "A. Secretion of hydrochloric acid (HCl)",
+                "B. Reabsorption of water",
+                "C. Secretion of mucus",
+                "D. Absorption of nutrients",
+                "E. Movement of nutrients into the bloodstream"
+            ],
+            correct: [2,3,4], // C, D, E
+            rationale: "Small intestine: secretes mucus, absorbs nutrients, moves nutrients to blood. Water reabsorption in large bowel; HCl from stomach. (PTS:1 REF:p.1209)"
+        },
+        { //32
+            id: 32,
+            question: "A clinic client has described recent dark-colored stools, and the nurse recognizes the need for fecal occult blood testing (FOBT). What aspect of the client's current health status would contraindicate FOBT?",
+            options: [
+                "A. Gastroesophageal reflux disease (GERD)",
+                "B. Peptic ulcers",
+                "C. Hemorrhoids",
+                "D. Recurrent nausea and vomiting"
+            ],
+            correct: 2, // C
+            rationale: "FOBT contraindicated with hemorrhoidal bleeding. (PTS:1 REF:p.1217)"
+        },
+        { //33
+            id: 33,
+            question: "A client will be undergoing a urea breath test for the detection of Helicobacter pylori. Which instruction should the nurse give to the client to prepare for this test?",
+            options: [
+                "A. Ingest a capsule of carbon-labeled urea ingested three days before the test.",
+                "B. Take prescribed antibiotics one month before the test.",
+                "C. Fast for 12 hours before the test.",
+                "D. Avoid taking cimetidine 24 hours before the test."
+            ],
+            correct: 3, // D
+            rationale: "Avoid cimetidine 24h before urea breath test. (PTS:1 REF:p.1217)"
+        },
+        { //34
+            id: 34,
+            question: "A medical client's CA 19-9 levels have become available and they are significantly elevated. How should the nurse best interpret this diagnostic finding?",
+            options: [
+                "A. The client may have cancer, but other GI disease must be ruled out.",
+                "B. The client most likely has early-stage colorectal cancer.",
+                "C. The client has a genetic predisposition to gastric cancer.",
+                "D. The client has cancer, but the site is unknown."
+            ],
+            correct: 0, // A
+            rationale: "CA 19-9 elevated in pancreatic cancer but also other GI conditions; not diagnostic alone. (PTS:1 REF:p.1217)"
+        },
+        { //35
+            id: 35,
+            question: "A client has come to the clinic reporting blood in the stool. A fecal occult blood test is performed but is negative. Based on the client's history, the health care provider suggests a colonoscopy, but the client refuses, citing a strong aversion to the invasive nature of the test. What other test might the provider order to check for blood in the stool?",
+            options: [
+                "A. A laparoscopic intestinal mucosa biopsy",
+                "B. A fecal immunochemical test (FIT)",
+                "C. Computed tomography (CT)",
+                "D. Magnetic resonance imagery (MRI)"
+            ],
+            correct: 1, // B
+            rationale: "FIT is noninvasive, may be more accurate than guaiac. (PTS:1 REF:p.1217)"
+        },
+        { //36
+            id: 36,
+            question: "The nurse is providing a client with the supplies necessary to perform two hemoccult tests on the client's stool. What instruction should the nurse give this client?",
+            options: [
+                "A. 'If possible, fast for 12 hours before collecting a sample.'",
+                "B. 'Take all your medications except the antihypertensive ones.'",
+                "C. 'Don't eat highly acidic foods 72 hours before you start the test.'",
+                "D. 'Mail the paper slides to the clinic once you've collected the samples.'"
+            ],
+            correct: 3, // D
+            rationale: "Collect samples and mail to clinic; dietary restrictions no longer advised. (PTS:1 REF:p.1217)"
+        },
+        { //37
+            id: 37,
+            question: "A client has been experiencing significant psychosocial stress in recent weeks. The nurse is aware of the hormonal effects of stress, including norepinephrine release. Release of this substance would have what effect on the client's gastrointestinal function? Select all that apply.",
+            options: [
+                "A. Decreased motility",
+                "B. Increased sphincter tone",
+                "C. Increased enzyme release",
+                "D. Inhibition of secretions",
+                "E. Increased peristalsis"
+            ],
+            correct: [0,1,3], // A, B, D
+            rationale: "Norepinephrine decreases motility/secretions, increases sphincter tone. (PTS:1 REF:p.1211)"
+        },
+        { //38
+            id: 38,
+            question: "The nurse is caring for a client who has a diagnosis of AIDS. Inspection of the client's mouth reveals the new presence of white lesions on the client's oral mucosa. What is the nurse's most appropriate response?",
+            options: [
+                "A. Encourage the client to gargle with salt water twice daily.",
+                "B. Attempt to remove the lesions with a tongue depressor.",
+                "C. Make a referral to the unit's dietitian.",
+                "D. Inform the primary provider of this finding."
+            ],
+            correct: 3, // D
+            rationale: "Inform provider of oral lesions (likely candidiasis); needs medical treatment. (PTS:1 REF:p.1215)"
+        },
+        { //39
+            id: 39,
+            question: "A female client has presented to the emergency department with right upper quadrant pain; the health care provider has ordered abdominal ultrasound to rule out cholecystitis. The client expresses concern to the nurse about the safety of this diagnostic procedure. How should the nurse best respond?",
+            options: [
+                "A. 'Abdominal ultrasound is very safe, but it can't be performed if you're pregnant.'",
+                "B. 'Abdominal ultrasound poses no known safety risks of any kind.'",
+                "C. 'Current guidelines state that a person can have up to 3 ultrasounds per year.'",
+                "D. 'Current guidelines state that a person can have up to 6 ultrasounds per year.'"
+            ],
+            correct: 1, // B
+            rationale: "Ultrasound has no known risks; safe even in pregnancy. (PTS:1 REF:p.1217)"
+        }
+    ];
+
+    // ----- identical navigation/selection logic as template -----
+    let currentQuestion = 0;
+    let selectedOption = null;
+    let answers = Array(questions.length).fill(null);
+
+    function loadQuestion() {
+        const q = questions[currentQuestion];
+        if (!q) return;
+
+        const progress = ((currentQuestion + 1) / questions.length) * 100;
+        document.getElementById('progressBar').style.width = `${progress}%`;
+        document.getElementById('counter').textContent = `${currentQuestion + 1}/${questions.length}`;
+        document.getElementById('questionNumber').textContent = q.id;
+
+        document.getElementById('question').innerHTML = q.question;
+        loadOptions(q);
+
+        document.getElementById('feedback').style.display = 'none';
+        document.getElementById('rationale').classList.remove('show');
+        document.getElementById('cancelBtn').classList.remove('show');
+
+        document.getElementById('prevBtn').disabled = currentQuestion === 0;
+        const stored = answers[currentQuestion];
+        document.getElementById('nextBtn').disabled = stored === null || stored === undefined;
+        document.getElementById('nextBtn').textContent = currentQuestion >= questions.length - 1 ? 'FINISH ➡️' : 'NEXT ➡️';
+    }
+
+    function loadOptions(q) {
+        const container = document.getElementById('options');
+        container.innerHTML = '';
+        q.options.forEach((opt, idx) => {
+            const div = document.createElement('div');
+            div.className = 'option';
+            div.innerHTML = `<div class="option-letter">${String.fromCharCode(65 + idx)}</div><div>${opt}</div>`;
+            div.onclick = () => selectOption(idx);
+            container.appendChild(div);
+        });
+
+        const saved = answers[currentQuestion];
+        if (saved !== null && saved !== undefined) {
+            selectOption(saved, true);
+        }
+    }
+
+    function selectOption(index, fromMemory = false) {
+        const q = questions[currentQuestion];
+        if (!fromMemory && selectedOption !== null) return;
+
+        if (!fromMemory) {
+            selectedOption = index;
+            answers[currentQuestion] = index;
+        }
+
+        highlightSelected(index, q);
+        showFeedback(index, q);
+        document.getElementById('nextBtn').disabled = false;
+        document.getElementById('cancelBtn').classList.add('show');
+    }
+
+    function highlightSelected(index, q) {
+        const opts = document.querySelectorAll('.option');
+        opts.forEach((opt, i) => opt.classList.remove('correct', 'incorrect'));
+
+        const correctIndices = Array.isArray(q.correct) ? q.correct : [q.correct];
+        if (Array.isArray(q.correct)) {
+            correctIndices.forEach(ci => opts[ci]?.classList.add('correct'));
+            if (!correctIndices.includes(index)) {
+                opts[index]?.classList.add('incorrect');
+            }
+        } else {
+            if (index === q.correct) {
+                opts[index].classList.add('correct');
+            } else {
+                opts[index].classList.add('incorrect');
+                opts[q.correct].classList.add('correct');
+            }
+        }
+    }
+
+    function showFeedback(index, q) {
+        const fb = document.getElementById('feedback');
+        const icon = document.getElementById('feedbackIcon');
+        const text = document.getElementById('feedbackText');
+        const rationaleDiv = document.getElementById('rationale');
+        const rationaleP = document.getElementById('rationaleText');
+
+        const correctIndices = Array.isArray(q.correct) ? q.correct : [q.correct];
+        const isCorrect = correctIndices.includes(index);
+
+        if (isCorrect) {
+            fb.className = 'feedback correct';
+            icon.textContent = '✅';
+            text.textContent = 'CORRECT!';
+        } else {
+            fb.className = 'feedback incorrect';
+            icon.textContent = '❌';
+            const letters = correctIndices.map(c => String.fromCharCode(65 + c)).join(', ');
+            text.textContent = `INCORRECT. Correct answer(s): ${letters}`;
+        }
+
+        fb.style.display = 'flex';
+        rationaleP.innerHTML = q.rationale;
+        rationaleDiv.classList.add('show');
+    }
+
+    function cancelSelection() {
+        const q = questions[currentQuestion];
+        selectedOption = null;
+        answers[currentQuestion] = null;
+        document.querySelectorAll('.option').forEach(opt => opt.classList.remove('correct', 'incorrect'));
+        document.getElementById('feedback').style.display = 'none';
+        document.getElementById('rationale').classList.remove('show');
+        document.getElementById('cancelBtn').classList.remove('show');
+        document.getElementById('nextBtn').disabled = true;
+    }
+
+    function nextCard() {
+        if (currentQuestion < questions.length - 1) {
+            currentQuestion++;
+            selectedOption = null;
+            loadQuestion();
+        } else {
+            currentQuestion = 0;
+            loadQuestion();
+        }
+    }
+
+    function previousCard() {
+        if (currentQuestion > 0) {
+            currentQuestion--;
+            const q = questions[currentQuestion];
+            selectedOption = answers[currentQuestion];
+            loadQuestion();
+        }
+    }
+
+    document.addEventListener('keydown', function(e) {
+        if (e.key >= '1' && e.key <= '4') selectOption(parseInt(e.key)-1);
+        else if (e.key >= 'a' && e.key <= 'd') selectOption(e.key.charCodeAt(0)-97);
+        else if (e.key >= 'A' && e.key <= 'D') selectOption(e.key.charCodeAt(0)-65);
+        else if (e.key === 'ArrowLeft' && !document.getElementById('prevBtn').disabled) previousCard();
+        else if (e.key === 'ArrowRight' && !document.getElementById('nextBtn').disabled) nextCard();
+        else if (e.key === 'Escape' && document.getElementById('cancelBtn').classList.contains('show')) cancelSelection();
+    });
+
+    loadQuestion();
+</script>
+</body>
+</html>
